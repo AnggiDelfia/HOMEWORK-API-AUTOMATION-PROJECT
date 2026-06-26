@@ -1,0 +1,44 @@
+name: Automation Test
+
+on:
+  push:
+    branches:
+      - master
+      - main
+
+  pull_request:
+    branches:
+      - master
+      - main
+    types:
+      - closed
+
+jobs:
+  automation-test:
+
+    if: github.event_name == 'push' || github.event.pull_request.merged == true
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Give execute permission
+        run: chmod +x gradlew
+
+      - name: Run Automation Test
+        run: ./gradlew test
+
+      - name: Upload Test Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: Test-Report
+          path: build/reports/tests/test

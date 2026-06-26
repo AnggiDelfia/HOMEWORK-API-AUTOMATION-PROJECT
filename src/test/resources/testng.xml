@@ -1,0 +1,16 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="API Automation Suite">
+
+    <listeners>
+        <listener class-name="listeners.TestListener"/>
+    </listeners>
+
+    <test name="User API Test">
+        <classes>
+            <class name="tests.positive.PositiveUserTest"/>
+            <class name="tests.negative.NegativeUserTest"/>
+        </classes>
+    </test>
+
+</suite>

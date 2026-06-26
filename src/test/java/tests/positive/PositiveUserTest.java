@@ -28,7 +28,7 @@ public class PositiveUserTest extends BaseTest {
     public void createUserTest() {
 
         String body = JsonDataReader.readJson(
-                "src/test/resources/testdata/createUser.json"
+                "createUser.json"
         );
 
         Response response = userRequest.createUser(body);

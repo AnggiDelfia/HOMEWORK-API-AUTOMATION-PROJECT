@@ -17,7 +17,7 @@ public class NegativeUserTest extends BaseTest {
 
         String body =
                 JsonDataReader.readJson(
-                        "src/test/resources/testdata/invalidUser.json"
+                        "src/test/resources/testdata/InvalidUser.json"
                 );
 
         Response response =
